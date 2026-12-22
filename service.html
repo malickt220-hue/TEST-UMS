@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+<title>Produits pharmaceutiques | UMS AFRICA GROUP</title>
+<link rel="stylesheet" href="service.css">
+<link rel="stylesheet" href="menu-pharmacie.css">
+</head>
+<body>
+<!-- =====================================
+     EN-TÊTE COMMUN
+====================================== -->
+<header class="header">
+    <div class="bar">
+        <img
+            src="logo 2.png"
+            alt="UMS AFRICA GROUP"
+            class="logo-header"
+        >
+        <button
+            type="button"
+            class="burger"
+            id="bg"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+        <div class="who">
+            <span>PHARMACIE</span>
+            <strong id="nomPharmacie">Pharmacie</strong>
+        </div>
+        <button type="button" class="quit" id="quit">
+            ⇥ Quitter
+        </button>
+    </div>
+    <nav class="menu" id="menu">
+        <a href="service.html" class="active">Service</a>
+        <a href="historique.html">Historique</a>
+    </nav>
+</header>
+<!-- =====================================
+     CONTENU PRINCIPAL
+====================================== -->
+<main class="main-content">
+    <h1 class="service-title">
+        Produits pharmaceutiques
+    </h1>
+    <!-- =================================
+         IDENTIFICATION DE L'ASSURÉ
+    ================================== -->
+    <section class="service-card">
+        <h2 class="section-title">
+            Identification de l'assuré
+        </h2>
+        <div class="identification-zone">
+            <!-- SCANNER DE CARTE -->
+            <div class="scanner-zone">
+                <p class="scanner-label">
+                    Scannez votre carte
+                </p>
+                <div
+                    id="reader"
+                    class="qr-reader"
+                ></div>
+                <button
+                    type="button"
+                    id="scan"
+                    class="btn-scan"
+                >
+                    Scanner
+                </button>
+                <div
+                    id="vmsg"
+                    class="scanner-message"
+                    aria-live="polite"
+                ></div>
+            </div>
+            <!-- RECHERCHE PAR MATRICULE -->
+            <div class="search-zone">
+                <input
+                    type="text"
+                    id="mat"
+                    placeholder="Matricule"
+                    autocomplete="off"
+                    inputmode="numeric"
+                    aria-label="Matricule de l'assuré"
+                >
+                <button
+                    type="button"
+                    id="go"
+                    class="btn-search"
+                >
+                    Rechercher 🔍
+                </button>
+            </div>
+            <!-- MESSAGE D'ERREUR -->
+            <div
+                id="err"
+                class="error-message"
+                role="alert"
+                aria-live="assertive"
+            ></div>
+        </div>
+        <!-- =================================
+             INFORMATIONS DE L'ASSURÉ
+        ================================== -->
+        <div
+            id="adh"
+            class="insured-information"
+            hidden
+        >
+            <!-- PHOTO DE L'ASSURÉ -->
+            <div class="insured-photo">
+                <div class="avatar-placeholder">
+                    <span>👤</span>
+                </div>
+            </div>
+            <!-- INFORMATIONS PERSONNELLES -->
+            <div class="insured-details">
+                <h3>
+                    Police :
+                    <span id="pol"></span>
+                </h3>
+                <p>
+                    <strong>Adhérent :</strong>
+                    <span id="nom"></span>
+                </p>
+                <p>
+                    <strong>Date de naissance :</strong>
+                    <span id="dn"></span>
+                </p>
+                <p>
+                    <strong>Sexe :</strong>
+                    <span id="sx"></span>
+                </p>
+                <p>
+                    <strong>Taux de prise en charge :</strong>
+                    <span id="tauxPriseEnCharge">100 %</span>
+                </p>
+                <p>
+                    <strong>Reste à charge :</strong>
+                    <span id="resteCharge">0 GNF</span>
+                </p>
+            </div>
+            <!-- ENREGISTREMENT DE LA CONSULTATION -->
+            <div class="consultation-action">
+                <p>
+                    <strong>BS N° :</strong>
+                    <span id="numeroBS">—</span>
+                </p>
+                <button
+                    type="button"
+                    id="enregistrerConsultation"
+                >
+                    Enregistrer consultation
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- =================================
+         LISTE DES ORDONNANCES
+    ================================== -->
+    <section
+        id="cord"
+        class="prescriptions-card"
+        hidden
+    >
+        <h2 class="section-title">
+            Ordonnances
+        </h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BS N°</th>
+                        <th>Date de soins</th>
+                        <th>Ordonnanceur</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ords">
+                </tbody>
+            </table>
+        </div>
+        <!-- PAGINATION DES ORDONNANCES -->
+        <div class="table-footer">
+            <div
+                class="pagination"
+                id="pager"
+            ></div>
+            <span id="ocnt">
+                0 - 0 de 0
+            </span>
+        </div>
+    </section>
+    <!-- =================================
+         DÉTAIL DE L'ORDONNANCE
+    ================================== -->
+    <section
+        id="detailOrdonnance"
+        class="prescriptions-card"
+        hidden
+    >
+        <h2 class="section-title">
+            BS N° :
+            <span id="detailNumeroBS"></span>
+        </h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Médicament</th>
+                        <th>Posologie</th>
+                        <th>Durée du traitement</th>
+                        <th>Qté prescrite</th>
+                        <th>Qté délivrée</th>
+                        <th>Prix unitaire</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="medicaments">
+                </tbody>
+            </table>
+        </div>
+        <!-- PAGINATION DES MÉDICAMENTS -->
+        <div class="table-footer">
+            <div
+                class="pagination"
+                id="pagerMedicaments"
+            ></div>
+            <span id="compteurMedicaments">
+                0 - 0 de 0
+            </span>
+        </div>
+    </section>
+</main>
+<!-- =====================================
+     SCRIPTS
+====================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="menu-pharmacie.js"></script>
+<script src="service.js"></script>
+</body>
+</html>

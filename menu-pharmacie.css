@@ -1,0 +1,52 @@
+/* ================================
+   MENU COMMUN — UMS AFRICA GROUP
+================================ */
+
+.menu {
+    position: absolute;
+    top: 100%;
+    left: 15px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: 0.2s ease;
+}
+
+.menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu a {
+    display: block;
+    padding: 13px 18px;
+
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: background 0.2s ease;
+}
+
+.menu a:hover {
+    background: #f2f7f6;
+}
+
+.menu a.active {
+    color: #087e78;
+    background: #eaf5f4;
+    font-weight: 600;
+}

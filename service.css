@@ -1,0 +1,953 @@
+/* =========================================
+   1. CONFIGURATION GÉNÉRALE
+========================================= */
+:root {
+    --rouge: #A61B29;
+    --rouge-fonce: #861522;
+    --noir: #20252B;
+    --texte: #343A40;
+    --gris: #6B7280;
+    --fond: #F6F7F8;
+    --bordure: #E3E6E8;
+    --blanc: #FFFFFF;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    width: 100%;
+    min-height: 100%;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+button {
+    cursor: pointer;
+}
+[hidden] {
+    display: none !important;
+}
+/* =========================================
+   2. EN-TÊTE COMMUN
+========================================= */
+.header {
+    width: 100%;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    position: relative;
+    z-index: 1000;
+}
+.bar {
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.logo-header {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.burger {
+    border: none;
+    background: transparent;
+    font-size: 27px;
+    color: var(--noir);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.who {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gris);
+    min-width: 0;
+}
+.who strong {
+    font-size: 14px;
+    color: var(--noir);
+    overflow-wrap: anywhere;
+}
+.quit {
+    margin-left: auto;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    background: var(--rouge);
+    color: var(--blanc);
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.quit:hover {
+    background: var(--rouge-fonce);
+}
+/* =========================================
+   3. MENU DÉROULANT
+========================================= */
+.menu {
+    position: absolute;
+    top: 100%;
+    left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 150px;
+    padding: 15px 10px;
+    background: var(--blanc);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.25s ease;
+    z-index: 1000;
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+.menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.menu a,
+.menu button {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 8px;
+    font-size: 15px;
+    color: var(--texte);
+    text-decoration: none;
+}
+.menu a.active {
+    color: var(--rouge);
+    font-weight: 600;
+}
+.menu a:hover,
+.menu button:hover {
+    color: var(--rouge);
+    background: #FAF0F1;
+}
+/* =========================================
+   4. CONTENU PRINCIPAL
+========================================= */
+.main-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 25px 60px;
+}
+.service-title {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--noir);
+}
+/* =========================================
+   5. CARTES
+========================================= */
+.service-card,
+.prescriptions-card {
+    width: 100%;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--noir);
+    margin-bottom: 22px;
+    position: relative;
+    padding-bottom: 12px;
+}
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 42px;
+    height: 3px;
+    background: var(--rouge);
+}
+/* =========================================
+   6. IDENTIFICATION
+========================================= */
+.identification-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.scanner-zone {
+    width: 330px;
+    max-width: 100%;
+    min-height: 180px;
+    padding: 15px;
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+    background: var(--blanc);
+}
+.scanner-label {
+    font-size: 14px;
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+.qr-reader {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 10px;
+}
+.btn-scan {
+    display: block;
+    margin: 0 auto;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 4px;
+    background: var(--noir);
+    color: var(--blanc);
+    font-size: 13px;
+}
+.btn-scan:hover {
+    background: #39414A;
+}
+.btn-scan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.scanner-message {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gris);
+    text-align: center;
+}
+/* =========================================
+   7. RECHERCHE MATRICULE
+========================================= */
+.search-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    width: 100%;
+}
+.search-zone input {
+    width: 260px;
+    max-width: 65%;
+    height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #D5D9DD;
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+    background: var(--blanc);
+}
+.search-zone input:focus {
+    border-color: var(--rouge);
+    box-shadow: 0 0 0 2px rgba(166, 27, 41, 0.08);
+}
+.btn-search {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 4px;
+    background: var(--rouge);
+    color: var(--blanc);
+    font-size: 13px;
+    white-space: nowrap;
+}
+.btn-search:hover {
+    background: var(--rouge-fonce);
+}
+.error-message {
+    color: #C62828;
+    font-size: 13px;
+    margin-top: 10px;
+}
+/* =========================================
+   8. INFORMATIONS DE L'ASSURÉ
+========================================= */
+.insured-information {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 28px;
+    padding: 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 5px;
+    background: #FCFCFC;
+}
+.insured-photo {
+    width: 120px;
+    height: 145px;
+    border: 2px solid var(--rouge);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #E9ECEF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar-placeholder span {
+    font-size: 48px;
+    color: var(--gris);
+}
+.insured-details {
+    line-height: 1.9;
+    font-size: 14px;
+    min-width: 0;
+    flex: 1;
+}
+.insured-details h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--noir);
+    margin-bottom: 8px;
+}
+.insured-details p {
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+.insured-details strong {
+    color: var(--noir);
+}
+#tauxPriseEnCharge,
+#resteCharge {
+    color: #167447;
+    font-weight: 700;
+}
+/* =========================================
+   9. ACTION CONSULTATION
+========================================= */
+.consultation-action {
+    min-width: 190px;
+    padding: 15px;
+    border-left: 1px solid var(--bordure);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.consultation-action p {
+    font-size: 14px;
+    color: var(--noir);
+}
+.consultation-action button {
+    width: 100%;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 4px;
+    background: var(--rouge);
+    color: var(--blanc);
+    font-size: 13px;
+}
+.consultation-action button:hover {
+    background: var(--rouge-fonce);
+}
+/* =========================================
+   10. TABLEAUX
+========================================= */
+.prescriptions-card {
+    padding: 22px;
+}
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    font-size: 13px;
+}
+thead {
+    background: var(--noir);
+    color: var(--blanc);
+}
+th {
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid var(--rouge);
+}
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #E9ECEF;
+    color: var(--texte);
+    vertical-align: middle;
+}
+tbody tr {
+    background: var(--blanc);
+}
+tbody tr:nth-child(even) {
+    background: #F8F9FA;
+}
+tbody tr:hover {
+    background: #F5F0F1;
+}
+tbody tr:last-child td {
+    border-bottom: none;
+}
+tbody td[colspan] {
+    text-align: center;
+    color: var(--gris);
+    padding: 22px 10px;
+}
+/* =========================================
+   11. PAGINATION
+========================================= */
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 5px 5px;
+    font-size: 12px;
+    color: var(--gris);
+}
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.pagination button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 12px;
+}
+.pagination button:hover:not(:disabled) {
+    border-color: var(--rouge);
+    color: var(--rouge);
+}
+.pagination button.active {
+    background: var(--rouge);
+    border-color: var(--rouge);
+    color: var(--blanc);
+}
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+/* =========================================
+   12. MODAL DE MODIFICATION DU MÉDICAMENT
+========================================= */
+.edition-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
+}
+.edition-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100dvh - 32px);
+    background: var(--blanc);
+    border-radius: 8px;
+    overflow-y: auto;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    animation: editionApparition 0.2s ease;
+}
+@keyframes editionApparition {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* En-tête noir et filet rouge */
+.edition-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 18px;
+    background: var(--noir);
+    color: var(--blanc);
+    border-bottom: 4px solid var(--rouge);
+}
+.edition-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--blanc);
+    overflow-wrap: anywhere;
+}
+.edition-header button {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: none;
+    background: transparent;
+    color: var(--blanc);
+    font-size: 23px;
+    line-height: 1;
+}
+.edition-header button:hover {
+    color: #F2A0A7;
+}
+/* Corps */
+.edition-body {
+    padding: 18px;
+}
+/* Substitution */
+.edition-substitution {
+    margin-bottom: 17px;
+}
+.edition-substitution label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--noir);
+    font-size: 13px;
+    font-weight: 600;
+}
+.edition-substitution select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #D5D9DD;
+    border-radius: 4px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 14px;
+    outline: none;
+}
+.edition-substitution select:focus {
+    border-color: var(--rouge);
+    box-shadow: 0 0 0 2px rgba(166, 27, 41, 0.08);
+}
+/* Informations de prescription */
+.edition-infos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-bottom: 18px;
+}
+.edition-info {
+    min-width: 0;
+    padding: 10px;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+}
+.edition-info span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gris);
+    font-size: 12px;
+}
+.edition-info strong {
+    display: block;
+    color: var(--texte);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+/* Quantité délivrée et prix unitaire */
+.edition-champs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.edition-champs label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--noir);
+    font-size: 13px;
+    font-weight: 600;
+}
+.edition-champs input {
+    width: 100%;
+    height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #D5D9DD;
+    border-radius: 4px;
+    background: var(--blanc);
+    color: var(--texte);
+    font-size: 14px;
+    outline: none;
+}
+.edition-champs input:focus {
+    border-color: var(--rouge);
+    box-shadow: 0 0 0 2px rgba(166, 27, 41, 0.08);
+}
+/* Erreurs */
+.edition-modal .error-message {
+    margin-top: 12px;
+    color: #C62828;
+    font-size: 12px;
+}
+/* Actions */
+.edition-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--bordure);
+}
+.edition-actions button {
+    min-height: 39px;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+/* Annuler */
+.edition-actions button:first-child {
+    border: 1px solid #D5D9DD;
+    background: var(--blanc);
+    color: var(--texte);
+}
+.edition-actions button:first-child:hover {
+    background: var(--fond);
+}
+/* Valider */
+.edition-actions button:last-child {
+    border: 1px solid var(--rouge);
+    background: var(--rouge);
+    color: var(--blanc);
+}
+.edition-actions button:last-child:hover {
+    background: var(--rouge-fonce);
+}
+/* =========================================
+   13. TABLETTES
+========================================= */
+@media (min-width: 481px) and (max-width: 1024px) {
+    .bar {
+        min-height: 70px;
+        padding: 12px 20px;
+        gap: 16px;
+    }
+    .logo-header {
+        width: 115px;
+    }
+    .who {
+        font-size: 11px;
+    }
+    .who strong {
+        font-size: 13px;
+    }
+    .quit {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+    .main-content {
+        padding: 28px 20px 45px;
+    }
+    .service-title {
+        font-size: 21px;
+    }
+    .service-card,
+    .prescriptions-card {
+        padding: 18px;
+    }
+    .insured-information {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .consultation-action {
+        border-left: none;
+        border-top: 1px solid var(--bordure);
+        width: 100%;
+        padding: 15px 0 0;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+/* =========================================
+   14. TÉLÉPHONES
+========================================= */
+@media (max-width: 480px) {
+    .bar {
+        min-height: 65px;
+        padding: 10px 12px;
+        gap: 10px;
+    }
+    .logo-header {
+        width: 90px;
+    }
+    .who {
+        font-size: 10px;
+        gap: 3px;
+    }
+    .who strong {
+        font-size: 11px;
+    }
+    .quit {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+    .main-content {
+        padding: 22px 10px 40px;
+    }
+    .service-title {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+    .service-card,
+    .prescriptions-card {
+        padding: 15px;
+    }
+    .section-title {
+        font-size: 16px;
+    }
+    .scanner-zone {
+        width: 100%;
+    }
+    .search-zone {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .search-zone input {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 44px;
+        font-size: 16px;
+    }
+    .btn-search {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    .insured-information {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 15px;
+    }
+    .insured-photo {
+        width: 105px;
+        height: 125px;
+    }
+    .insured-details {
+        font-size: 13px;
+        width: 100%;
+    }
+    .insured-details h3 {
+        font-size: 15px;
+    }
+    .consultation-action {
+        width: 100%;
+        min-width: 0;
+        border-left: none;
+        border-top: 1px solid var(--bordure);
+        padding: 15px 0 0;
+    }
+    .table-footer {
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+    .menu {
+        left: 10px;
+    }
+}
+/* =========================================
+   15. PETITS TÉLÉPHONES
+========================================= */
+@media (max-width: 380px) {
+    .bar {
+        padding: 10px;
+        gap: 8px;
+    }
+    .logo-header {
+        width: 80px;
+    }
+    .who {
+        font-size: 9px;
+    }
+    .who strong {
+        font-size: 10px;
+    }
+    .quit {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+    .main-content {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .consultation-action button {
+        font-size: 12px;
+    }
+}
+/* =========================================
+   16. RESPONSIVE DE LA FENÊTRE
+========================================= */
+@media (max-width: 600px) {
+    .edition-overlay {
+        align-items: center;
+        padding: 12px;
+    }
+    .edition-modal {
+        max-height: calc(100dvh - 24px);
+    }
+    .edition-header {
+        padding: 13px 15px;
+    }
+    .edition-header h3 {
+        font-size: 15px;
+    }
+    .edition-body {
+        padding: 15px;
+    }
+    .edition-infos {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .edition-info {
+        padding: 9px 11px;
+    }
+    .edition-champs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .edition-actions {
+        flex-direction: column-reverse;
+        padding: 13px 15px;
+    }
+    .edition-actions button {
+        width: 100%;
+    }
+}
+/* =========================================
+   17. ACCESSIBILITÉ
+========================================= */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--rouge);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   CORRECTION : MODAL COMPACT SUR MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .edition-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 10px !important;
+        overflow-y: auto !important;
+    }
+
+    .edition-modal {
+        width: 100% !important;
+        max-width: 430px !important;
+        height: auto !important;
+        max-height: min(430px, calc(100dvh - 110px)) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 8px !important;
+        overflow-y: auto !important;
+    }
+
+    .edition-header {
+        margin: 0 !important;
+        padding: 12px 15px !important;
+        min-height: 58px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .edition-header h3 {
+        font-size: 16px !important;
+    }
+
+    .edition-body {
+        padding: 13px 15px !important;
+    }
+
+    .edition-substitution {
+        margin-bottom: 12px !important;
+    }
+
+    .edition-infos {
+        grid-template-columns: 1fr !important;
+        gap: 6px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .edition-info {
+        padding: 7px 10px !important;
+    }
+
+    .edition-champs {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 9px !important;
+    }
+
+    .edition-actions {
+        flex-direction: row !important;
+        padding: 10px 15px !important;
+        gap: 8px !important;
+    }
+
+    .edition-actions button {
+        flex: 1;
+        width: auto !important;
+        padding: 9px 10px !important;
+    }
+}
+
+/* =========================================
+   CORRECTION DÉFINITIVE : MODAL MASQUÉE
+========================================= */
+
+.edition-overlay[hidden] {
+    display: none !important;
+}
